@@ -2,12 +2,15 @@ name: AgentRouter 签到(纯API)
 
 on:
   schedule:
-    - cron: '0 1 * * *'   # 每天 UTC 01:00 = 北京时间 09:00
+    # 每天 UTC 01:00 (北京时间 09:00) 执行
+    - cron: '0 1 * * *'
   workflow_dispatch:
 
 jobs:
   checkin:
     runs-on: ubuntu-latest
+    # 必须声明 environment，否则读不到 production 下的 Environment secrets
+    environment: production
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
